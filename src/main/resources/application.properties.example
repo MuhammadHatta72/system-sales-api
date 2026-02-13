@@ -1,0 +1,37 @@
+# APPLICATION CONFIG
+spring.application.name=system-sales-api
+server.port=8181
+
+# LOG CONSOLE
+logging.level.root=INFO
+logging.level.org.springframework.boot=INFO
+logging.level.org.springframework.kafka=INFO
+logging.level.com.system_sales_api=INFO
+logging.level.org.hibernate.SQL=WARN
+logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss.SSS} | %-5level | [system-sales-api] %msg%n
+
+# KAFKA CONFIG
+spring.kafka.bootstrap-servers=localhost:9092
+kafka.topic.name=sales-transaction-hatta
+kafka.consumer.group-id.report=my-app-report
+kafka.consumer.group-id.stock-log=my-app-stock-log
+kafka.consumer.group-id.monitoring=my-app-monitoring
+
+# KAFKA CONSUMER
+spring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer
+spring.kafka.consumer.value-deserializer=org.apache.kafka.common.serialization.StringDeserializer
+spring.kafka.consumer.auto-offset-reset=earliest
+spring.kafka.consumer.enable-auto-commit=true
+
+# DB PostgreSQ
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=jdbc:postgresql://localhost:5432/your_db
+spring.datasource.username=your_user
+spring.datasource.password=your_password
+spring.datasource.hikari.minimum-idle=2
+spring.datasource.hikari.maximum-pool-size=2
+
+# JPA / HIBERNATE
+spring.jpa.show-sql=true
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
